@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<script>try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davit Badalyan</title>
+<meta name="description" content="Davit Badalyan — mathematics, optimization, natural language processing, and game theory. B.S. Data Science, American University of Armenia.">
+<meta property="og:title" content="Davit Badalyan">
+<meta property="og:description" content="Mathematics, optimization, natural language processing, and game theory.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231c1b19'/><text x='16' y='22' font-family='Georgia,serif' font-size='17' fill='%23f6f4ef' text-anchor='middle'>db</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --ink: #1c1b19;
+    --muted: #6b675f;
+    --faint: #d9d4c9;
+    --accent: #b4441c;
+    --chip: #ebe7de;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #161514;
+    --ink: #e9e5dc;
+    --muted: #9a958b;
+    --faint: #33312d;
+    --accent: #e8794f;
+    --chip: #24231f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); transition: background .25s; }
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 400 18px/1.6 var(--serif);
+    font-optical-sizing: auto;
+    transition: color .25s;
+  }
+  #dots { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; padding: 72px 24px 96px; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; transition: text-decoration-color .15s, color .15s; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .01em; }
+
+  /* ---------- top bar ---------- */
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 56px; color: var(--muted); }
+  .btn {
+    font: 500 12px var(--mono); color: var(--muted); background: none;
+    border: 1px solid var(--faint); border-radius: 999px; padding: 5px 11px; cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .btn:hover { color: var(--ink); border-color: var(--muted); }
+
+  /* ---------- header ---------- */
+  h1 { font-weight: 500; font-size: 44px; line-height: 1.1; letter-spacing: -.015em; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 17px; }
+  .lede { font-size: 21px; line-height: 1.5; margin: 0 0 10px; }
+  .status { display: flex; align-items: center; gap: 9px; color: var(--muted); margin: 0 0 22px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 50% { opacity: .35; box-shadow: 0 0 0 5px transparent; } }
+  @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .photo { width: 112px; height: 112px; border-radius: 10px; object-fit: cover; flex: none; filter: saturate(.85); border: 1px solid var(--faint); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 64px; }
+  h2 {
+    font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 0 0 22px; display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--faint); }
+  p { margin: 0 0 14px; }
+
+  /* ---------- filters ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 22px; }
+  .chip {
+    font: 400 12px var(--mono); color: var(--muted); background: var(--chip);
+    border: 1px solid transparent; border-radius: 4px; padding: 3px 8px; cursor: pointer;
+    transition: color .15s, border-color .15s;
+  }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: transparent; }
+  .chip .n { margin-left: 6px; opacity: .55; }
+
+  /* ---------- entries ---------- */
+  .entry { display: grid; grid-template-columns: 118px 1fr; gap: 0 20px; padding: 14px 0; border-top: 1px solid var(--faint); transition: opacity .25s; }
+  .entry:first-of-type { border-top: 0; }
+  .when { color: var(--muted); padding-top: 4px; line-height: 1.5; }
+  .title { font-weight: 500; }
+  .meta { color: var(--muted); font-size: 16px; }
+  .entry.dim { opacity: .22; }
+  .entry.dim:hover { opacity: .6; }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary .title::after { content: "+"; font: 400 14px var(--mono); color: var(--muted); margin-left: 8px; display: inline-block; transition: transform .2s; }
+  details[open] > summary .title::after { transform: rotate(45deg); }
+  details > summary:hover .title { color: var(--accent); }
+  .more { font-size: 16.5px; margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--faint); }
+  .more p:last-child, .more ul:last-child { margin-bottom: 0; }
+  .more ul { margin: 0 0 12px; padding-left: 18px; }
+  .more li { margin-bottom: 4px; }
+  .more li::marker { color: var(--muted); }
+  .more .label { display: inline-block; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 6px; }
+  .more .note { font-size: 15px; color: var(--muted); }
+
+  /* nested "+" (e.g. coursework) */
+  details.sub-details { margin-top: 6px; }
+  details.sub-details > summary { font: 400 12.5px var(--mono); color: var(--muted); display: inline-flex; gap: 6px; }
+  details.sub-details > summary::before { content: "+"; display: inline-block; transition: transform .2s; }
+  details.sub-details[open] > summary::before { transform: rotate(45deg); }
+  details.sub-details > summary:hover { color: var(--accent); }
+
+  footer { margin-top: 80px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  kbd { font: 11px var(--mono); border: 1px solid var(--faint); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 17px; }
+    main { padding-top: 40px; }
+    h1 { font-size: 36px; }
+    .photo { width: 84px; height: 84px; }
+    .lede { font-size: 19px; }
+    .entry { grid-template-columns: 1fr; }
+    .when { padding: 0 0 2px; }
+    .when br { display: none; }
+  }
+
+  /* ---------- print (Ctrl/Cmd+P): a clean one-document CV ---------- */
+  @media print {
+    :root, [data-theme="dark"] { --bg: #fff; --ink: #000; --muted: #444; --faint: #ccc; --accent: #000; }
+    body { font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    .bar, .filters, footer, #dots { display: none !important; }
+    section { margin-top: 22px; }
+    .entry { padding: 6px 0; break-inside: avoid; opacity: 1 !important; }
+    details > summary .title::after, details.sub-details > summary::before { display: none; }
+    a { text-decoration: none; }
+    .links a[data-print]::after { content: " · " attr(data-print); color: var(--muted); }
+  }
+</style>
+</head>
+<body>
+<canvas id="dots" aria-hidden="true"></canvas>
+<main>
+
+  <div class="bar mono">
+    <span>Yerevan, Armenia</span>
+    <button class="btn" id="theme" title="Toggle theme (t)">dark</button>
+  </div>
+
+  <header>
+    <div class="head">
+      <div>
+        <h1>Davit Badalyan</h1>
+        <p class="sub">B.S. Data Science, American University of Armenia</p>
+      </div>
+      <img class="photo" src="photo.jpg" alt="Davit Badalyan" width="112" height="112">
+    </div>
+    <p class="lede">Research Interests: mathematics, optimization, natural language processing, game theory.</p>
+    <div class="status mono"><span class="dot"></span>Applying to MS / PhD programs for Fall 2027</div>
+    <div class="links mono">
+      <a href="#" id="email" data-print="">email</a>
+      <a href="https://github.com/badalyandavit" data-print="github.com/badalyandavit">github</a>
+      <a href="https://www.linkedin.com/in/davbadalyan" data-print="linkedin.com/in/davbadalyan">linkedin</a>
+      <a href="https://openreview.net/profile?id=~Davit_Badalyan1" data-print="openreview.net/profile?id=~Davit_Badalyan1">openreview</a>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research</h2>
+    <div class="filters" role="group" aria-label="Filter by topic">
+      <button class="chip" data-tag="reasoning">reasoning</button>
+      <button class="chip" data-tag="test-time">test-time compute</button>
+      <button class="chip" data-tag="multi-agent">multi-agent</button>
+      <button class="chip" data-tag="quantization">quantization</button>
+      <button class="chip" data-tag="evaluation">evaluation</button>
+    </div>
+
+    <div class="entry" data-tags="multi-agent test-time reasoning">
+      <div class="when mono">2025 &ndash; <br>present</div>
+      <details>
+        <summary>
+          <div class="title">Skill-Mining During Inference: A Test-Time Scaling Framework for Large Language Models</div>
+          <div class="meta">With Erik Arakelyan (NVIDIA) and Michal Valko (Isara Labs) &middot; manuscript in preparation</div>
+        </summary>
+        <div class="more">
+          <p>Scaling multi-agent systems by orchestrating independent LLM rollouts toward a single task, recursively decomposing it into verifiable sub-questions.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry" data-tags="quantization reasoning test-time evaluation">
+      <div class="when mono">2026 &ndash; <br>present</div>
+      <details>
+        <summary>
+          <div class="title">Second-Order Effects of Quantization on Overthinking</div>
+          <div class="meta">Manuscript in preparation</div>
+        </summary>
+        <div class="more">
+          <p>Quantization is usually judged by the accuracy it costs. This project asks what it does to <em>how much a reasoning model thinks</em>: whether low-bit models spend more tokens on easy questions where thinking is wasted, and fewer useful ones on hard questions where it is needed.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry" data-tags="evaluation reasoning multi-agent">
+      <div class="when mono">2026</div>
+      <details>
+        <summary>
+          <div class="title">Benchmarking inference strategies for scientific reasoning</div>
+          <div class="meta"><a href="https://github.com/badalyandavit/scientific-reasoning-benchmarks">code</a></div>
+        </summary>
+        <div class="more">
+          <p>Controlled comparison of zero-shot, self-consistency, least-to-most, debate, ReAct, tool-calling, and retrieval-with-verification strategies on MMLU-Redux, GPQA, and Humanity's Last Exam.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="when mono">Sep 2026 &ndash; <br>present</div>
+      <details>
+        <summary>
+          <div class="title">Yerevan State University</div>
+          <div class="meta">Teaching Assistant, Natural Language Processing</div>
+        </summary>
+        <div class="more">
+          <p>Graduate NLP course for second-year master's students, Department of Applied Mathematics. Weekly problem-solving sessions, homework design and grading, office hours.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jun 2025 &ndash; <br>present</div>
+      <div>
+        <div class="title">American University of Armenia</div>
+        <div class="meta">Research Assistant</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jun &ndash; Sep <br>2026</div>
+      <details>
+        <summary>
+          <div class="title">WorldQuant</div>
+          <div class="meta">Quantitative Researcher Intern &middot; Yerevan</div>
+        </summary>
+        <div class="more">
+          <ul>
+            <li>Developed an agentic system that autonomously turns research papers into core tradable signals. Benchmarked several LLMs on their ability to convert papers into signals.</li>
+            <li>Optimized core quantitative research pipelines: 3.2&times; speedup in panel-data processing and 3&times; speedup in equal-weighted time-series movement-vector generation.</li>
+            <li>Equal-weighted portfolio of 84 alphas on USA3000: Sharpe 3.07, 2.25% max drawdown over a 2-year out-of-sample period.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Mar &ndash; Jun <br>2026</div>
+      <details>
+        <summary>
+          <div class="title">Align Technology</div>
+          <div class="meta">Machine Learning Researcher Intern</div>
+        </summary>
+        <div class="more">
+          <p>Transformer architectures for embedding doctors and clinical cases, with strong performance on downstream tasks including final-rating prediction, treatment-plan acceptance, and case&ndash;doctor matching. Multimodal reasoning for aligner path reconstruction.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jun 2025 &ndash; <br>Mar 2026</div>
+      <details>
+        <summary>
+          <div class="title">Central Bank of Armenia</div>
+          <div class="meta">Quantitative Researcher</div>
+        </summary>
+        <div class="more">
+          <p>Liquidity hedging framework combining primal&ndash;dual optimization and deep learning. Developed an algorithm that attains provable levels of target liquidity while outperforming baseline models in both inference time and risk-adjusted returns.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jan &ndash; May <br>2025</div>
+      <details>
+        <summary>
+          <div class="title">Mirrors</div>
+          <div class="meta">Machine Learning Engineer</div>
+        </summary>
+        <div class="more">
+          <p>RAG- and VLM-based extraction of data from financial statements; raised per-document accuracy from 55% to 94%.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="when mono">2023 &ndash; 2027</div>
+      <div>
+        <div class="title">American University of Armenia</div>
+        <div class="meta">B.S. Data Science &middot; GPA 3.96 / 4.00 &middot; expected June 2027</div>
+        <details class="sub-details">
+          <summary>selected coursework</summary>
+          <div class="more">
+            <p><span class="label">Mathematics</span><br>Linear Algebra &middot; Probability &middot; Numerical Analysis &middot; Mathematical Modeling &middot; Real Analysis <span class="note">(Spring 2027)</span> &middot; Optimization <span class="note">(Spring 2027)</span></p>
+            <p><span class="label">Machine Learning</span><br>Machine Learning &middot; Natural Language Processing &middot; Reinforcement Learning &middot; Generative AI</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="honors">
+    <h2>Honors</h2>
+    <div class="entry">
+      <div class="when mono"></div>
+      <div>
+        <div class="title">1st Place Diploma, 62nd MIPT Mathematics Olympiad</div>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when mono">2024&ndash;25 <br>2026&ndash;27</div>
+      <div>
+        <div class="title">AUA Academic Scholarship</div>
+        <div class="meta">Awarded to top-performing students</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <h2>Languages</h2>
+    <p class="meta">Armenian (native) &middot; English, Russian (full professional) &middot; French (limited working)</p>
+  </section>
+
+  <footer class="mono">
+    <span>&copy; <span id="yr">2026</span> Davit Badalyan</span>
+    <span><kbd>t</kbd> theme</span>
+  </footer>
+
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const store = {
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+  };
+
+  // theme
+  const themeBtn = document.getElementById('theme');
+  const setTheme = t => { root.dataset.theme = t; themeBtn.textContent = t === 'dark' ? 'light' : 'dark'; store.set('theme', t); };
+  setTheme(store.get('theme') || 'dark');
+  themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+  // print (Ctrl/Cmd+P): expand every entry, then restore
+  const opened = [];
+  addEventListener('beforeprint', () => document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; opened.push(d); }));
+  addEventListener('afterprint', () => { opened.splice(0).forEach(d => d.open = false); });
+
+  // topic filters
+  const chips = [...document.querySelectorAll('.chip')];
+  const entries = [...document.querySelectorAll('#research .entry')];
+  const has = (e, t) => e.dataset.tags.split(' ').includes(t);
+  let active = null;
+  chips.forEach(c => {
+    c.insertAdjacentHTML('beforeend', `<span class="n">${entries.filter(e => has(e, c.dataset.tag)).length}</span>`);
+    c.onclick = () => {
+      active = active === c.dataset.tag ? null : c.dataset.tag;
+      chips.forEach(x => x.setAttribute('aria-pressed', x.dataset.tag === active));
+      entries.forEach(e => e.classList.toggle('dim', !!active && !has(e, active)));
+    };
+  });
+
+  // email (assembled at runtime to keep it out of scrapers)
+  const u = 'dbadalyan2006', d = 'gmail.com', mail = document.getElementById('email');
+  mail.href = 'mailto:' + u + '@' + d;
+  mail.dataset.print = u + '@' + d;
+
+  // keyboard
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 't') themeBtn.click();
+  });
+
+  // dot grid: dots near the cursor light up orange, then fade back as it moves away
+  (() => {
+    const cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+    const GAP = 22, SIZE = 1.4, R = 140, DECAY = 0.965;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W, H, cols, rows, heat, ink, glow, raf = 0, mx = -1e4, my = -1e4, moving = false;
+    function colors() {
+      const n = parseInt(getComputedStyle(root).getPropertyValue('--ink').trim().slice(1), 16);
+      ink = [n >> 16 & 255, n >> 8 & 255, n & 255];
+      glow = root.dataset.theme === 'dark' ? [255, 122, 51] : [255, 98, 20];
+    }
+    function size() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1;
+      heat = new Float32Array(cols * rows);
+      draw();
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      const off = GAP / 2 | 0;
+      let live = false;
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const k = j * cols + i, x = off + i * GAP, y = off + j * GAP;
+        if (moving) {
+          const dist = Math.hypot(x - mx, y - my);
+          if (dist < R) { const f = 1 - dist / R; heat[k] = Math.max(heat[k], f * f); }
+        }
+        const h = heat[k];
+        if (h > 0.004) { live = true; heat[k] = h * DECAY; } else heat[k] = 0;
+        const c = h > 0.02 ? glow : ink;
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.06 + h * 0.6})`;
+        const s = SIZE + h * 1.4;
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+      moving = false;
+      raf = live ? requestAnimationFrame(draw) : 0;
+    }
+    addEventListener('pointermove', e => {
+      if (reduce || e.pointerType === 'touch') return;
+      mx = e.clientX; my = e.clientY; moving = true;
+      if (!raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+    addEventListener('resize', size);
+    new MutationObserver(() => { colors(); draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    colors(); size();
+  })();
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
